@@ -1,18 +1,33 @@
-const menuButton = document.querySelector(".menu-toggle");
-const navigation = document.querySelector(".main-nav");
 
-if (menuButton && navigation) {
-  menuButton.addEventListener("click", () => {
-    const isOpen = navigation.classList.toggle("open");
-    menuButton.setAttribute("aria-expanded", String(isOpen));
-    menuButton.textContent = isOpen ? "×" : "☰";
-  });
+document.addEventListener("DOMContentLoaded", () => {
 
-  navigation.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", () => {
-      navigation.classList.remove("open");
-      menuButton.setAttribute("aria-expanded", "false");
-      menuButton.textContent = "☰";
-    });
-  });
-}
+  const menuToggle = document.querySelector(".menu-toggle");
+  const mainNav = document.querySelector(".main-nav");
+
+  if (menuToggle && mainNav) {
+
+      menuToggle.addEventListener("click", () => {
+
+          const isOpen = mainNav.classList.toggle("open");
+
+          menuToggle.setAttribute("aria-expanded", isOpen);
+          menuToggle.textContent = isOpen ? "✕" : "☰";
+
+      });
+
+      mainNav.querySelectorAll("a").forEach(link => {
+
+          link.addEventListener("click", () => {
+
+              mainNav.classList.remove("open");
+
+              menuToggle.setAttribute("aria-expanded", "false");
+              menuToggle.textContent = "☰";
+
+          });
+
+      });
+
+  }
+
+});
